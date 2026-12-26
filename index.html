@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>候选 BGM 试听 &amp; 配口播对比台</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px 40px; background:#0f1115; color:#eef1f6; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 8px; line-height:1.35; }
+  .sub { color:#9aa4b2; font-size:14px; margin:0 0 22px; line-height:1.6; }
+  .card { background:#181c23; border:1px solid #282f3c; border-radius:14px; padding:18px 20px; margin-bottom:16px; }
+  .hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .title { font-size:17px; font-weight:700; color:#fff; }
+  .badge { background:#263248; color:#8ec5ff; font-size:12px; padding:4px 10px; border-radius:99px; white-space:nowrap; }
+  .desc { color:#a7b1c2; font-size:13px; margin:8px 0 14px; line-height:1.55; }
+  .row { margin-top:10px; }
+  .lbl { font-size:13px; color:#d5dce8; margin-bottom:6px; font-weight:600; }
+  audio { width:100%; height:40px; border-radius:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎧 候选 BGM 单独试听 &amp; 配口播对比台</h1>
+  <p class="sub">点击任意一条播放会自动暂停其他音轨，支持手机微信/电脑浏览器直接打开 A/B 切换试听。</p>
+  
+    <div class="card">
+      <div class="hdr">
+        <div class="title">Nothing To Fear — Dexter Britain</div>
+        <span class="badge">推荐 · 科技/知识口播节奏弦乐+鼓点</span>
+      </div>
+      <p class="desc">轻快拨弦 + 手拍鼓点，信息密度高的 AI / 干货口播非常提神、不压抑。</p>
+      <div class="row">
+        <div class="lbl">🎵 纯音乐原曲单独听</div>
+        <audio controls preload="none" src="./nothing_to_fear.mp3"></audio>
+      </div>
+      <div class="row">
+        <div class="lbl">🎙️ 配口播人声实战对比（20秒，零音效）</div>
+        <audio controls preload="none" src="./demo_nothing_to_fear.mp3"></audio>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="hdr">
+        <div class="title">黄金时刻 — Golden Hour (JVKE 官方纯伴奏)</div>
+        <span class="badge">氛围 · 流动钢琴+渐强弦乐</span>
+      </div>
+      <p class="desc">跳过前 16 秒环境音，纯净流动钢琴进入，高级精致，适合认知/方法论/故事类口播。</p>
+      <div class="row">
+        <div class="lbl">🎵 纯音乐原曲单独听</div>
+        <audio controls preload="none" src="./golden_hour.mp3"></audio>
+      </div>
+      <div class="row">
+        <div class="lbl">🎙️ 配口播人声实战对比（20秒，零音效）</div>
+        <audio controls preload="none" src="./demo_golden_hour.mp3"></audio>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="hdr">
+        <div class="title">黄金的时刻 — 轻快爵士纯音乐版</div>
+        <span class="badge">备选 · 轻快爵士/松弛感口播</span>
+      </div>
+      <p class="desc">轻快松弛感爵士纯音乐版，适合轻松聊天、日常分享与干货口播对比试听。</p>
+      <div class="row">
+        <div class="lbl">🎵 纯音乐原曲单独听</div>
+        <audio controls preload="none" src="./golden_hour_jazz.mp3"></audio>
+      </div>
+      <div class="row">
+        <div class="lbl">🎙️ 配口播人声实战对比（20秒，零音效）</div>
+        <audio controls preload="none" src="./demo_golden_hour_jazz.mp3"></audio>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="hdr">
+        <div class="title">We Never（若如初见 / 现用基准）</div>
+        <span class="badge">现用 · 冷静沉稳/高级科技感</span>
+      </div>
+      <p class="desc">目前成片正在用的《We Never》，放在一起方便直接 A/B 切换对比听感。</p>
+      <div class="row">
+        <div class="lbl">🎵 纯音乐原曲单独听</div>
+        <audio controls preload="none" src="./we_never.mp3"></audio>
+      </div>
+      <div class="row">
+        <div class="lbl">🎙️ 配口播人声实战对比（20秒，零音效）</div>
+        <audio controls preload="none" src="./demo_we_never.mp3"></audio>
+      </div>
+    </div>
+    
+</div>
+<script>
+  const players = [...document.querySelectorAll('audio')];
+  players.forEach(p => p.addEventListener('play', () => {
+    players.forEach(other => { if (other !== p) other.pause(); });
+  }));
+</script>
+</body>
+</html>
